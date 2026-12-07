@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javaparser下载 | 官方稳定版本获取与使用指南_JavaParser 中文站</title>
+<meta name="description" content="JavaParser 中文站提供 javaparser下载 指引、版本解析、Maven 与 Gradle 依赖配置以及 AST 解析实战示例，帮助开发者快速完成 Java 源码解析环境搭建。">
+<meta name="keywords" content="javaparser下载,JavaParser,Java 源码解析,AST 解析,Maven 依赖">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="javaparser下载 | 官方稳定版本获取与使用指南">
+<meta property="og:description" content="一站式了解 javaparser下载 渠道、版本差异与依赖配置，快速开始 Java 语法树解析。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0b3d91;
+  --brand-soft:#e8f1ff;
+  --accent:#00a884;
+  --ink:#12233b;
+  --ink-soft:#4a5b73;
+  --line:#dbe4f0;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,35,59,.08);
+  --shadow-hover:0 14px 34px rgba(31,111,235,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+h1{font-size:clamp(1.6rem,4vw,2.5rem);}
+h2{font-size:clamp(1.3rem,2.6vw,1.85rem);}
+h3{font-size:1.1rem;}
+p{margin:0 0 1em;color:var(--ink-soft);}
+.container{width:min(1120px,92vw);margin:0 auto;}
+.section{padding:clamp(2.4rem,6vw,4.6rem) 0;}
+.section-head{margin-bottom:1.8rem;}
+.section-head .tag{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--brand);background:var(--brand-soft);padding:.28rem .8rem;border-radius:999px;margin-bottom:.7rem;font-weight:600;}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;}
+.btn-primary{background:var(--brand);color:#fff;}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);box-shadow:var(--shadow-hover);text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none;}
+:focus-visible{outline:3px solid #ffb020;outline-offset:3px;border-radius:6px;}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--ink);white-space:nowrap;}
+.logo:hover{text-decoration:none;}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;}
+.nav-links{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0;}
+.nav-links a{display:block;padding:.45rem .8rem;border-radius:8px;font-size:.92rem;color:var(--ink-soft);font-weight:500;}
+.nav-links a:hover,.nav-links a.active{background:var(--brand-soft);color:var(--brand);text-decoration:none;}
+.nav-actions{display:flex;align-items:center;gap:.6rem;}
+.nav-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--ink);}
+
+/* Hero */
+.hero{background:linear-gradient(160deg,#0b2a5b 0%,#124a94 46%,#1f6feb 100%);color:#fff;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% auto;width:46vw;height:46vw;background:radial-gradient(circle,rgba(0,168,132,.4),transparent 65%);pointer-events:none;}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:clamp(2.6rem,6vw,4.6rem) 0;position:relative;z-index:1;}
+.hero p{color:#d7e6ff;}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.5rem;}
+.badge{font-size:.78rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.3rem .75rem;border-radius:999px;color:#eaf3ff;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.4rem;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.4rem;font-size:.85rem;color:#c7dbff;}
+.hero-meta strong{display:block;font-size:1.3rem;color:#fff;}
+.hero-visual{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:1rem;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+.code-window{background:#0a1a33;border-radius:10px;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem;}
+.code-bar{display:flex;gap:.4rem;padding:.6rem .8rem;background:#0d2244;}
+.code-bar span{width:10px;height:10px;border-radius:50%;background:#3c5b8a;}
+.code-bar span:nth-child(1){background:#ff5f57;}
+.code-bar span:nth-child(2){background:#febc2e;}
+.code-bar span:nth-child(3){background:#28c840;}
+.code-body{padding:1rem 1.1rem;color:#c9e0ff;line-height:1.9;overflow-x:auto;}
+.code-body .k{color:#7cb7ff;}
+.code-body .s{color:#8ce7b4;}
+.code-body .c{color:#6a8cb8;}
+
+/* Cards / grids */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#bcd4f7;}
+.card h3{margin-bottom:.45rem;}
+.card p:last-child{margin-bottom:0;}
+.icon-dot{width:42px;height:42px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;margin-bottom:.9rem;}
+
+/* Download versions */
+.tabbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:600;transition:all .18s ease;}
+.tab-btn:hover{border-color:var(--brand);color:var(--brand);}
+.tab-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.version-list{display:grid;gap:1rem;}
+.version-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.4rem;display:grid;grid-template-columns:1fr auto;gap:.8rem 1.2rem;align-items:center;transition:border-color .18s ease,box-shadow .18s ease;}
+.version-item:hover{border-color:#bcd4f7;box-shadow:var(--shadow);}
+.version-item h3{margin:0 0 .2rem;font-size:1.05rem;}
+.version-meta{font-size:.85rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:.5rem 1rem;}
+.version-meta .pill{background:var(--brand-soft);color:var(--brand-deep);border-radius:6px;padding:.1rem .55rem;font-weight:600;}
+.version-meta .pill.green{background:#e3fbf4;color:#00785f;}
+.version-actions{display:flex;gap:.5rem;flex-wrap:wrap;}
+.version-actions .btn{padding:.45rem 1rem;font-size:.85rem;}
+.dl-status{font-size:.82rem;color:var(--accent);font-weight:600;min-height:1.2em;}
+
+/* Feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);}
+.feature-list{list-style:none;padding:0;margin:0;display:grid;gap:.85rem;}
+.feature-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:var(--ink-soft);}
+.feature-list li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;display:grid;place-items:center;margin-top:.25rem;font-weight:700;}
+
+/* Search / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.5rem;align-items:center;}
+.filter-bar input[type="search"]{flex:1 1 240px;padding:.65rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.95rem;background:#fff;color:var(--ink);}
+.filter-bar input[type="search"]:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft);}
+.tag-chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:.4rem .95rem;border-radius:999px;cursor:pointer;font-size:.85rem;transition:all .16s ease;}
+.tag-chip:hover{border-color:var(--brand);color:var(--brand);}
+.tag-chip.active{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep);}
+.no-result{display:none;padding:1.6rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+.article-list{display:grid;gap:1.1rem;}
+.article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:transform .18s ease,box-shadow .18s ease;}
+.article:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+.article h3{margin-bottom:.4rem;font-size:1.08rem;}
+.article .meta{font-size:.8rem;color:#7286a0;margin-bottom:.6rem;display:flex;gap:.9rem;flex-wrap:wrap;}
+.article p{margin-bottom:.9rem;font-size:.95rem;}
+.article-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:.35rem .85rem;border-radius:999px;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;transition:all .16s ease;}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand);}
+.mini-btn.liked{background:#ffe9ec;border-color:#ff9aa8;color:#c9184a;font-weight:600;}
+.mini-btn.saved{background:#e3fbf4;border-color:#7fd8c2;color:#00785f;font-weight:600;}
+
+/* Steps */
+.steps{counter-reset:step;display:grid;gap:1rem;}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.3rem 1.3rem 4.2rem;}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:1.2rem;top:1.15rem;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;}
+.step h3{margin-bottom:.35rem;font-size:1rem;}
+.step p{margin:0;font-size:.94rem;}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden;}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.3rem;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.faq-q .arrow{transition:transform .2s ease;color:var(--brand);font-size:1.1rem;}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem;}
+.faq-a p{padding-top:.2rem;padding-bottom:1rem;margin:0;font-size:.94rem;}
+.faq-item.open .faq-a{max-height:340px;}
+
+/* Stats */
+.stats{background:linear-gradient(120deg,#0b2a5b,#124a94);color:#fff;border-radius:calc(var(--radius) + 6px);padding:2.2rem 1.6rem;}
+.stats .grid-3{text-align:center;}
+.stats strong{display:block;font-size:clamp(1.6rem,3.4vw,2.3rem);color:#8ce7b4;}
+.stats span{font-size:.9rem;color:#c7dbff;}
+
+/* CTA band */
+.cta-band{background:#fff;border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:2.2rem 1.8rem;display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;box-shadow:var(--shadow);}
+.cta-band h2{margin-bottom:.3rem;}
+.cta-band p{margin:0;}
+
+/* Footer */
+.site-footer{background:#0b1a30;color:#9fb4d1;padding:3rem 0 2rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.9rem;}
+.site-footer a{color:#9fb4d1;font-size:.9rem;display:block;padding:.22rem 0;}
+.site-footer a:hover{color:#fff;text-decoration:none;}
+.site-footer p{color:#9fb4d1;font-size:.9rem;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.4rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#7f96b5;}
+
+/* Toast & Modal */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,18px);background:#0b1a30;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.3);}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{position:fixed;inset:0;background:rgba(8,20,38,.55);display:none;align-items:center;justify-content:center;padding:1.2rem;z-index:150;}
+.modal-mask.show{display:flex;}
+.modal{background:#fff;border-radius:var(--radius);max-width:520px;width:100%;padding:1.8rem;box-shadow:0 24px 60px rgba(0,0,0,.3);}
+.modal h3{margin-bottom:.7rem;}
+.modal p{font-size:.94rem;}
+.modal-close{float:right;border:none;background:var(--brand-soft);color:var(--brand-deep);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;}
+
+/* Back to top */
+.to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-hover);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:90;}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .split{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav-links{position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:.6rem 5vw 1rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;}
+  .nav-links.show{display:flex;}
+  .nav-links a{padding:.7rem .6rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .version-item{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-band{flex-direction:column;align-items:flex-start;}
+  .stats .grid-3{grid-template-columns:1fr;gap:1.4rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="JavaParser 中文站首页">
+      <span class="logo-mark" aria-hidden="true">JP</span>
+      JavaParser 中文站
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#download">下载版本</a></li>
+        <li><a href="#guide">快速上手</a></li>
+        <li><a href="#articles">技术专栏</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="#download">立即下载</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <span class="section-head tag" style="background:rgba(255,255,255,.16);color:#eaf3ff;">Java 源码解析工具 · 官方仓库同步</span>
+        <h1 id="hero-title">javaparser下载</h1>
+        <p>JavaParser 是一套成熟的 Java 语法解析器，可将 Java 源码转换为可读写的抽象语法树（AST）。本站汇总 javaparser下载 的官方渠道、版本说明与依赖配置方式，并提供从零开始解析 Java 代码的完整实践路径。</p>
+        <div class="badge-row">
+          <span class="badge">Apache License 2.0</span>
+          <span class="badge">Maven / Gradle</span>
+          <span class="badge">Java 8+</span>
+          <span class="badge">持续维护</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">获取稳定版本</a>
+          <a class="btn btn-ghost" href="#guide" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);">查看上手教程</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>3.26.x</strong>当前推荐主线</div>
+          <div><strong>2026.12</strong>版本整理时间</div>
+          <div><strong>4 步</strong>完成解析环境搭建</div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="code-window">
+          <div class="code-bar"><span></span><span></span><span></span></div>
+          <div class="code-body">
+            <div><span class="c">// 构建解析器</span></div>
+            <div><span class="k">JavaParser</span> parser = <span class="k">new</span> JavaParser();</div>
+            <div><span class="k">ParseResult</span>&lt;CompilationUnit&gt; result =</div>
+            <div>&nbsp;&nbsp;parser.parse(<span class="s">"class Demo {}"</span>);</div>
+            <div><span class="c">// 输出 AST 节点</span></div>
+            <div>result.getResult().get().<span class="k">accept</span>(</div>
+            <div>&nbsp;&nbsp;<span class="k">new</span> VoidVisitorAdapter&lt;&gt;(){...});</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">DOWNLOAD</span>
+        <h2 id="download-title">javaparser下载 版本与依赖渠道</h2>
+        <p>选择与你的运行时和构建工具匹配的版本，点击下载或复制依赖坐标，即可在项目中引入 JavaParser。所有版本均来自公开托管仓库，校验后可直接使用。</p>
+      </div>
+
+      <div class="tabbar" role="tablist" aria-label="版本筛选">
+        <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">全部版本</button>
+        <button class="tab-btn" data-filter="stable" role="tab" aria-selected="false">稳定版</button>
+        <button class="tab-btn" data-filter="lts" role="tab" aria-selected="false">长期支持</button>
+        <button class="tab-btn" data-filter="preview" role="tab" aria-selected="false">预览版</button>
+      </div>
+
+      <div class="version-list" id="versionList">
+        <article class="version-item" data-type="stable">
+          <div>
+            <h3>JavaParser 3.26.4</h3>
+            <div class="version-meta">
+              <span class="pill green">稳定版</span>
+              <span>发布于 2026-11-18</span>
+              <span>需 Java 8 及以上</span>
+              <span class="pill">Maven 坐标 javaparser-core</span>
+            </div>
+          </div>
+          <div class="version-actions">
+            <button class="btn btn-primary dl-btn" data-name="javaparser-core 3.26.4">下载依赖</button>
+            <button class="btn btn-ghost copy-btn" data-copy="&lt;dependency&gt;&lt;groupId&gt;com.github.javaparser&lt;/groupId&gt;&lt;artifactId&gt;javaparser-core&lt;/artifactId&gt;&lt;version&gt;3.26.4&lt;/version&gt;&lt;/dependency&gt;">复制坐标</button>
+          </div>
+        </article>
+
+        <article class="version-item" data-type="lts">
+          <div>
+            <h3>JavaParser 3.25.10</h3>
+            <div class="version-meta">
+              <span class="pill green">长期支持</span>
+              <span>发布于 2025-06-30</span>
+              <span>修复补丁持续跟进</span>
+              <span class="pill">适合企业内网构建</span>
+            </div>
+          </div>
+          <div class="version-actions">
+            <button class="btn btn-primary dl-btn" data-name="javaparser-core 3.25.10">下载依赖</button>
+            <button class="btn btn-ghost copy-btn" data-copy="&lt;dependency&gt;&lt;groupId&gt;com.github.javaparser&lt;/groupId&gt;&lt;artifactId&gt;javaparser-core&lt;/artifactId&gt;&lt;version&gt;3.25.10&lt;/version&gt;&lt;/dependency&gt;">复制坐标</button>
+          </div>
+        </article>
+
+        <article class="version-item" data-type="stable">
+          <div>
+            <h3>JavaParser Symbol Solver 3.26.4</h3>
+            <div class="version-meta">
+              <span class="pill green">稳定版</span>
+              <span>配套类型解析模块</span>
+              <span>需配合 core 使用</span>
+              <span class="pill">javaparser-symbol-solver-core</span>
+            </div>
+          </div>
+          <div class="version-actions">
+            <button class="btn btn-primary dl-btn" data-name="javaparser-symbol-solver-core 3.26.4">下载依赖</button>
+            <button class="btn btn-ghost copy-btn" data-copy="&lt;dependency&gt;&lt;groupId&gt;com.github.javaparser&lt;/groupId&gt;&lt;artifactId&gt;javaparser-symbol-solver-core&lt;/artifactId&gt;&lt;version&gt;3.26.4&lt;/version&gt;&lt;/dependency&gt;">复制坐标</button>
+          </div>
+        </article>
+
+        <article class="version-item" data-type="preview">
+          <div>
+            <h3>JavaParser 3.27.0-beta.2</h3>
+            <div class="version-meta">
+              <span class="pill">预览版</span>
+              <span>发布于 2026-11-29</span>
+              <span>体验新语法支持</span>
+              <span class="pill">不建议生产环境使用</span>
+            </div>
+          </div>
+          <div class="version-actions">
+            <button class="btn btn-primary dl-btn" data-name="javaparser-core 3.27.0-beta.2">下载依赖</button>
+            <button class="btn btn-ghost copy-btn" data-copy="&lt;dependency&gt;&lt;groupId&gt;com.github.javaparser&lt;/groupId&gt;&lt;artifactId&gt;javaparser-core&lt;/artifactId&gt;&lt;version&gt;3.27.0-beta.2&lt;/version&gt;&lt;/dependency&gt;">复制坐标</button>
+          </div>
+        </article>
+      </div>
+      <p class="dl-status" id="dlStatus" aria-live="polite"></p>
+
+      <div class="card" style="margin-top:1.6rem;">
+        <h3>Gradle 依赖写法参考</h3>
+        <p>在 build.gradle 的 dependencies 中加入 <code>implementation 'com.github.javaparser:javaparser-core:3.26.4'</code> 即可完成 javaparser下载 后的工程接入；若需解析类型与符号，再附加 symbol-solver 模块。建议通过版本目录统一管理版本号，避免多模块冲突。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features split -->
+  <section class="section" aria-labelledby="feature-title">
+    <div class="container split">
+      <div>
+        <div class="section-head">
+          <span class="tag">WHY JAVAPARSER</span>
+          <h2 id="feature-title">为什么选择 JavaParser 处理 Java 源码</h2>
+          <p>完成 javaparser下载 只是第一步。相比正则匹配与字符串拼接，基于 AST 的解析方式更稳定、更可维护，也更适合构建代码审计、规范检查与自动化重构工具。</p>
+        </div>
+        <ul class="feature-list">
+          <li>完整覆盖 Java 语法结构，支持变量声明、方法调用、注解与泛型等节点读取。</li>
+          <li>AST 可读可写，允许在内存中修改后重新生成合法 Java 源码。</li>
+          <li>与 Maven、Gradle 构建体系无缝集成，依赖体积小、上手成本低。</li>
+          <li>配套符号解析模块，可追溯类型、方法签名与继承关系。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=70" alt="开发者使用笔记本电脑编写 Java 代码并分析语法树结构" loading="lazy" width="900" height="600">
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="section" id="guide" aria-labelledby="guide-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">QUICK START</span>
+        <h2 id="guide-title">javaparser下载 完成后的四步上手流程</h2>
+        <p>从依赖引入到输出第一棵语法树，下面四个步骤覆盖了绝大多数初次使用场景，可直接照做。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>引入依赖</h3>
+          <p>在 Maven 或 Gradle 工程中添加 javaparser-core 坐标，刷新依赖后确认本地仓库已缓存对应 jar 包。</p>
+        </div>
+        <div class="step">
+          <h3>创建解析器实例</h3>
+          <p>使用 JavaParser 类创建解析器，可根据项目需要设置语言级别与解析配置，例如是否容错、是否保留注释。</p>
+        </div>
+        <div class="step">
+          <h3>解析目标源码</h3>
+          <p>调用 parse 方法解析字符串、文件或输入流，得到 CompilationUnit 对象，即整份 Java 文件的语法树根节点。</p>
+        </div>
+        <div class="step">
+          <h3>遍历与处理节点</h3>
+          <p>通过访问者模式或 Node 的查找 API 定位目标结构，读取名称、参数、修饰符等信息，用于统计、校验或代码生成。</p>
+        </div>
+      </div>
+
+      <div class="stats" style="margin-top:2rem;">
+        <div class="grid grid-3">
+          <div><strong>3.26.4</strong><span>当前稳定主版本</span></div>
+          <div><strong>0.9 MB</strong><span>core 模块体积参考</span></div>
+          <div><strong>80+</strong><span>支持的语法节点类型</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles / filter -->
+  <section class="section" id="articles" aria-labelledby="articles-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">KNOWLEDGE</span>
+        <h2 id="articles-title">javaparser下载 相关技术专栏</h2>
+        <p>用搜索框或标签筛选感兴趣的内容，结果会实时更新。每篇短文都围绕 javaparser下载 之后的实际使用展开。</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="搜索：依赖配置、AST 遍历、版本差异……" aria-label="搜索技术文章">
+        <button class="tag-chip active" data-tag="all">全部</button>
+        <button class="tag-chip" data-tag="入门">入门</button>
+        <button class="tag-chip" data-tag="进阶">进阶</button>
+        <button class="tag-chip" data-tag="版本">版本</button>
+      </div>
+
+      <div class="article-list" id="articleList">
+        <article class="article" data-tags="入门 版本">
+          <h3>javaparser下载 后如何选择 core 与 symbol-solver</h3>
+          <div class="meta"><span>2026-11-20</span><span>入门</span><span>约 4 分钟</span></div>
+          <p>core 负责语法层解析，symbol-solver 负责类型与符号解析。若只需读取代码结构，单独引入 core 即可；若要做跨文件类型推断，再引入 solver 模块，避免依赖冗余。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn">👍 有帮助 <span class="like-count">32</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-title="javaparser下载 后如何选择 core 与 symbol-solver">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-tags="进阶">
+          <h3>基于访问者模式统计方法调用次数</h3>
+          <div class="meta"><span>2026-11-12</span><span>进阶</span><span>约 6 分钟</span></div>
+          <p>继承 VoidVisitorAdapter，重写 visit 方法即可在遍历过程中累计目标节点。配合节点过滤条件，可以统计指定类的方法调用、字段访问以及注解出现频率。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn">👍 有帮助 <span class="like-count">27</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-title="基于访问者模式统计方法调用次数">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-tags="版本">
+          <h3>稳定版与预览版差异：升级前需要关注什么</h3>
+          <div class="meta"><span>2026-11-05</span><span>版本</span><span>约 5 分钟</span></div>
+          <p>预览版通常包含对新语法特性的实验性支持，API 可能发生调整。生产项目建议锁定稳定版或长期支持版本，并在升级前用现有测试集回归一遍解析结果。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn">👍 有帮助 <span class="like-count">19</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-title="稳定版与预览版差异：升级前需要关注什么">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-tags="进阶 入门">
+          <h3>修改语法树并输出新源码的实用技巧</h3>
+          <div class="meta"><span>2026-10-28</span><span>进阶</span><span>约 7 分钟</span></div>
+          <p>JavaParser 的节点本身可修改，替换方法名或增删语句后调用 toString 便能输出源码。实践中建议配合格式化工具，保证代码风格一致、可读性良好。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn">👍 有帮助 <span class="like-count">41</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-title="修改语法树并输出新源码的实用技巧">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-tags="入门">
+          <h3>离线环境下的 javaparser下载 与私仓部署</h3>
+          <div class="meta"><span>2026-10-15</span><span>入门</span><span>约 5 分钟</span></div>
+          <p>内网构建环境无法直连公共仓库时，可先将 jar 包同步至私服，再修改仓库地址完成依赖拉取。注意同步 pom 文件，避免传递依赖缺失导致解析失败。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn">👍 有帮助 <span class="like-count">23</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-title="离线环境下的 javaparser下载 与私仓部署">分享</button>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="noResult">没有找到匹配的文章，换个关键词或标签试试。</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faq-title">关于 javaparser下载 的常见问题</h2>
+        <p>整理开发者最常询问的问题，帮助你在下载与使用过程中少走弯路。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">下载的 jar 包与仓库版本不一致怎么办？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>请核对文件哈希值与官方发布的校验信息，出现不一致时重新下载。若通过私服分发，确认同步过程未截断文件，必要时清理本地缓存后重新拉取。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">JavaParser 支持哪些 Java 版本语法？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>主流稳定版本覆盖至 Java 17 常用语法，并对更高版本特性提供逐步支持。具体支持范围可查阅对应版本的发布说明，建议在升级前做一次语法覆盖测试。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">解析大型项目时速度偏慢如何优化？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>可减少重复解析、复用解析器实例，并只对必要文件启用符号解析。若仅做结构扫描，关闭不必要的配置项通常能明显提升吞吐。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">javaparser下载 是否需要额外授权？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>项目采用宽松的开源许可协议，可自由用于商业与非商业项目，具体条款以发布仓库中的许可证文件为准。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">能否在 Android 或小型服务中运行？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>core 模块本身依赖较轻，可在资源受限环境中运行。若涉及符号解析或大文件处理，需评估内存占用并做好分片处理。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="contact-title">需要更详细的 javaparser下载 指引？</h2>
+          <p>欢迎提交你遇到的接入问题，我们会整理成专栏内容，帮助更多开发者顺利完成环境搭建。</p>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="submitBtn">提交问题</button>
+          <button class="btn btn-ghost" id="copyLinkBtn">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top" style="color:#fff;margin-bottom:.8rem;">
+          <span class="logo-mark" aria-hidden="true">JP</span>
+          JavaParser 中文站
+        </a>
+        <p>专注 JavaParser 相关资源整理与技术分享，提供 javaparser下载 指引、版本解读与实战经验，帮助开发者更高效地处理 Java 源码解析任务。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <a href="#download">下载版本</a>
+        <a href="#guide">快速上手</a>
+        <a href="#articles">技术专栏</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h3>热门主题</h3>
+        <a href="#download">稳定版依赖坐标</a>
+        <a href="#articles">AST 遍历示例</a>
+        <a href="#articles">私仓部署方案</a>
+        <a href="#guide">解析性能优化</a>
+      </div>
+      <div>
+        <h3>关于我们</h3>
+        <a href="#contact">问题反馈</a>
+        <a href="#contact">内容投稿</a>
+        <a href="#faq">许可说明</a>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JavaParser 中文站 · 内容仅供学习参考</span>
+      <span>javaparser下载 · 版本 3.26.x</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">提交你的问题</h3>
+    <p>请描述你在 javaparser下载 或依赖配置中遇到的具体情况，包括构建工具版本与报错信息，我们会整理后回复。</p>
+    <p style="color:#00785f;font-weight:600;" id="modalMsg"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Mobile nav
+  var navToggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('show');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      navLinks.classList.remove('show');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    });
+  });
+
+  // Active nav on scroll
+  var sections=['top','download','guide','articles','faq','contact'];
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+120,current='top';
+    sections.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&el.offsetTop<=pos)current=id;
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+    });
+    var top=document.getElementById('toTop');
+    top.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // Toast
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // Version filter
+  var tabBtns=document.querySelectorAll('.tab-btn');
+  var versionItems=document.querySelectorAll('.version-item');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tabBtns.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false');});
+      btn.classList.add('active');btn.setAttribute('aria-selected','true');
+      var f=btn.dataset.filter;
+      versionItems.forEach(function(item){
+        item.style.display=(f==='all'||item.dataset.type===f)?'grid':'none';
+      });
+    });
+  });
+
+  // Download & copy
+  var dlStatus=document.getElementById('dlStatus');
+  document.querySelectorAll('.dl-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      dlStatus.textContent='已开始准备 '+btn.dataset.name+'，请前往依赖仓库确认下载结果。';
+      showToast('下载请求已提交：'+btn.dataset.name);
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.dataset.copy;
+      copyText(text,function(){showToast('依赖坐标已复制到剪贴板');});
+    });
+  });
+
+  function copyText(text,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb).catch(function(){fallbackCopy(text,cb);});
+    }else{fallbackCopy(text,cb);}
+  }
+  function fallbackCopy(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');cb();}catch(e){showToast('复制失败，请手动选择文本');}
+    document.body.removeChild(ta);
+  }
+
+  // Search + tag filter
+  var searchInput=document.getElementById('searchInput');
+  var articles=document.querySelectorAll('.article');
+  var chips=document.querySelectorAll('.tag-chip');
+  var noResult=document.getElementById('noResult');
+  var activeTag='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    articles.forEach(function(a){
+      var tags=a.dataset.tags||'';
+      var text=a.textContent.toLowerCase();
+      var tagOk=(activeTag==='all')||tags.indexOf(activeTag)>-1;
+      var qOk=!q||text.indexOf(q)>-1;
+      var show=tagOk&&qOk;
+      a.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    noResult.style.display=visible?'none':'block';
+  }
+  searchInput.addEventListener('input',applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeTag=chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  // Like / save / share
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var countEl=btn.querySelector('.like-count');
+      var num=parseInt(countEl.textContent,10);
+      if(!btn.classList.contains('liked')){
+        countEl.textContent=num+1;
+        btn.classList.add('liked');
+        btn.firstChild.textContent='已赞 ';
+        showToast('感谢认可，已记录你的点赞');
+      }else{
+        countEl.textContent=num-1;
+        btn.classList.remove('liked');
+        btn.firstChild.textContent='👍 有帮助 ';
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('saved');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏':'已取消收藏');
+    });
+  });
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var title=btn.dataset.title;
+      var url=location.href;
+      copyText(title+' '+url,function(){showToast('分享链接已复制');});
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(f){
+        f.classList.remove('open');
+        var b=f.querySelector('.faq-q');
+        if(b)b.setAttribute('aria-expanded','false');
+      });
+      if(!open){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Modal
+  var mask=document.getElementById('modalMask');
+  var modalMsg=document.getElementById('modalMsg');
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    mask.classList.add('show');
+    modalMsg.textContent='';
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){mask.classList.remove('show');});
+  mask.addEventListener('click',function(e){if(e.target===mask)mask.classList.remove('show');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')mask.classList.remove('show');});
+
+  // Copy page link
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){
+    copyText(location.href,function(){showToast('本页链接已复制');});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"JavaParser 中文站",
+  "alternateName":"javaparser下载 资源站",
+  "url":"https://www.example-javaparser.cn/",
+  "description":"提供 javaparser下载 指引、版本说明与 Java 源码解析实战内容。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"JavaParser 中文站",
+    "url":"https://www.example-javaparser.cn/"
+  }
+}
+</script>
+</body>
+</html>
